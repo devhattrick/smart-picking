@@ -8,16 +8,16 @@ export default defineConfig({
     VitePWA({
       registerType: 'autoUpdate',
       manifest: {
-        name: 'Smart Picking System',
+        name: 'Smart Picking Demo',
         short_name: 'Picking',
         theme_color: '#8b5cf6', // สีม่วงหลัก
         background_color: '#ffffff',
         display: 'standalone',
         icons: [
           {
-            src: 'https://cdn-icons-png.flaticon.com/512/3045/3045670.png', // ไอคอนชั่วคราว
-            sizes: '512x512',
-            type: 'image/png'
+            src: 'picking.svg',
+            sizes: 'any',
+            type: 'image/svg+xml'
           }
         ]
       }

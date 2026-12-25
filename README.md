@@ -1,4 +1,20 @@
-# React + Vite
+# Smart Picking Demo
+
+Run the React/Vite demo locally:
+
+```sh
+npm ci
+npm run dev
+```
+
+Open the local URL printed by Vite. No backend, environment variables, or credentials are required.
+
+- Choose **ทดลองเป็นแอดมิน** to manage products and try inbound, outbound, dashboard, and history.
+- Choose **ทดลองเป็นพนักงาน** to try the same warehouse workflows without product management. Use the logout button to switch roles.
+
+The demo starts with synthetic inventory and history. Changes stay in the current tab and are reset on reload. The selected role survives reload in that tab until logout.
+
+## React + Vite
 
 This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
 

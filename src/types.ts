@@ -21,9 +21,6 @@ export interface MovementLog {
 }
 
 export interface User {
-    id: number;
-    username: string;
-    password: string;
     role: UserRole;
     name: string;
 }
@@ -42,5 +39,5 @@ export interface LayoutProps {
     history: MovementLog[];
     setHistory: Dispatch<SetStateAction<MovementLog[]>>;
     user: User | null;
-    setUser: Dispatch<SetStateAction<User | null>>;
+    onLogout: () => void;
 }

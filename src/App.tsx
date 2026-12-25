@@ -8,18 +8,14 @@ import Outbound from './pages/Outbound';
 import History from './pages/History';
 import Dashboard from './pages/Dashboard';
 import Login from './pages/Login';
-import { initialProducts, initialHistory } from './data/mockData';
+import { demoUsers, initialProducts, initialHistory } from './data/mockData';
 import type { User } from './types';
 
-const getStoredUser = (): User | null => {
-  const rawUser = localStorage.getItem('user');
-  if (!rawUser) return null;
+const demoRoleKey = 'smart-picking-demo-role';
 
-  try {
-    return JSON.parse(rawUser) as User;
-  } catch {
-    return null;
-  }
+const getStoredUser = (): User | null => {
+  const role = sessionStorage.getItem(demoRoleKey);
+  return demoUsers.find(user => user.role === role) ?? null;
 };
 
 function App() {
@@ -27,12 +23,21 @@ function App() {
   const [history, setHistory] = useState(initialHistory);
   const [user, setUser] = useState<User | null>(getStoredUser);
 
+  const selectDemoUser = (nextUser: User | null) => {
+    if (nextUser) {
+      sessionStorage.setItem(demoRoleKey, nextUser.role);
+    } else {
+      sessionStorage.removeItem(demoRoleKey);
+    }
+    setUser(nextUser);
+  };
+
   return (
     <BrowserRouter>
       <Routes>
-        <Route path="/login" element={user ? <Navigate to="/dashboard" replace /> : <Login setUser={setUser} />} />
+        <Route path="/login" element={user ? <Navigate to="/dashboard" replace /> : <Login onSelectUser={selectDemoUser} />} />
 
-        <Route path="/" element={user ? <Layout products={products} setProducts={setProducts} history={history} setHistory={setHistory} user={user} setUser={setUser} /> : <Navigate to="/login" replace />}>
+        <Route path="/" element={user ? <Layout products={products} setProducts={setProducts} history={history} setHistory={setHistory} user={user} onLogout={() => selectDemoUser(null)} /> : <Navigate to="/login" replace />}>
           <Route index element={<Navigate to="/dashboard" replace />} />
           <Route path="dashboard" element={<Dashboard />} />
           <Route path="products" element={user?.role === 'admin' ? <Home /> : <Navigate to="/dashboard" replace />} />

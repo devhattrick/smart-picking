@@ -1,4 +1,4 @@
-import { Outlet, NavLink, useNavigate } from 'react-router-dom';
+import { Outlet, NavLink } from 'react-router-dom';
 import { Package, ArrowDownToLine, ArrowUpFromLine, ClipboardList, LayoutDashboard, LogOut } from 'lucide-react';
 import type { ReactNode } from 'react';
 import type { LayoutProps, UserRole } from '../types';
@@ -10,15 +10,7 @@ interface NavItem {
   roles: UserRole[];
 }
 
-export default function Layout({ products, setProducts, history, setHistory, user, setUser }: LayoutProps) {
-  const navigate = useNavigate();
-
-  const handleLogout = () => {
-    localStorage.removeItem('user');
-    setUser(null);
-    navigate('/login');
-  };
-
+export default function Layout({ products, setProducts, history, setHistory, user, onLogout }: LayoutProps) {
   const allNavItems: NavItem[] = [
     { path: '/dashboard', name: 'ภาพรวม', icon: <LayoutDashboard size={24} />, roles: ['admin', 'employee'] },
     { path: '/products', name: 'สินค้า', icon: <Package size={24} />, roles: ['admin'] },
@@ -32,8 +24,8 @@ export default function Layout({ products, setProducts, history, setHistory, use
   return (
     <div className="min-h-screen bg-slate-50 pb-20 font-sans">
       <header className="bg-primary-600 text-white p-4 shadow-md sticky top-0 z-10 flex justify-between items-center">
-        <h1 className="text-xl font-bold tracking-wide">Smart Picking</h1>
-        <button onClick={handleLogout} className="text-white hover:text-red-200 transition-colors p-1" title="ออกจากระบบ">
+        <h1 className="text-xl font-bold tracking-wide">Smart Picking <span className="text-sm font-medium">Demo</span></h1>
+        <button onClick={onLogout} className="text-white hover:text-red-200 transition-colors p-1" aria-label="ออกจากระบบ" title="ออกจากระบบ">
           <LogOut size={20} />
         </button>
       </header>

@@ -39,7 +39,7 @@ export const initialHistory: MovementLog[] = [
   }
 ];
 
-export const mockUsers: User[] = [
-  { id: 1, username: 'admin', password: 'password', role: 'admin', name: 'แอดมิน' },
-  { id: 2, username: 'emp', password: 'password', role: 'employee', name: 'พนักงาน' }
+export const demoUsers: User[] = [
+  { role: 'admin', name: 'แอดมิน' },
+  { role: 'employee', name: 'พนักงาน' }
 ];
