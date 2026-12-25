@@ -7,7 +7,7 @@ export default {
   theme: {
     extend: {
       fontFamily: {
-        sans: ['system-ui', 'sans-serif'],
+        sans: ['Noto Sans Thai', 'sans-serif'],
       },
       colors: {
         primary: {

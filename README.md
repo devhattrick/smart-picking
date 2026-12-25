@@ -1,34 +1,79 @@
-# Smart Picking Demo
+# Smart Picking System
 
-Run the React/Vite demo locally:
+Web application for warehouse picking/inventory flow management with role-based access (`admin`, `employee`).
 
-```sh
-npm ci
+## Web App
+
+- Public demo: https://devhattrick.github.io/smart-picking/
+
+By default the app runs in demo mode, even if `VITE_API_BASE_URL` is set. Run `npm ci` and `npm run dev`, then choose the admin or employee demo role. No backend or credentials are required. Inventory and history changes reset on reload; the selected role stays active in that tab until logout.
+
+## Tech Stack
+
+- React 19 + TypeScript
+- Vite 7
+- React Router
+- Tailwind CSS
+- Recharts
+- XLSX (Excel export)
+
+## Connecting to a Backend (Optional)
+
+### 1. Prerequisites
+
+- Node.js `20.19+` (recommended: latest LTS)
+- npm `10+`
+
+### 2. Install dependencies
+
+```bash
+npm install
+```
+
+### 3. Start backend API
+
+From `STDProject/picking-system-api`:
+
+```bash
+npm install
 npm run dev
 ```
 
-Open the local URL printed by Vite. No backend, environment variables, or credentials are required.
+Backend default URL: `http://localhost:3001`
 
-- Choose **ทดลองเป็นแอดมิน** to manage products and try inbound, outbound, dashboard, and history.
-- Choose **ทดลองเป็นพนักงาน** to try the same warehouse workflows without product management. Use the logout button to switch roles.
+### 4. Configure frontend API URL
 
-The demo starts with synthetic inventory and history. Changes stay in the current tab and are reset on reload. The selected role survives reload in that tab until logout.
+Create `.env` from `.env.example` if you need a different backend URL.
 
-## React + Vite
+```bash
+VITE_PICKING_MODE=api
+VITE_API_BASE_URL=http://localhost:3001/api
+```
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+### 5. Run in development
 
-Currently, two official plugins are available:
+```bash
+npm run dev
+```
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+Then open the local URL shown in terminal (usually `http://localhost:5173`).
 
-## React Compiler
+### 6. Build for production
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+```bash
+npm run build
+```
 
-## Expanding the ESLint configuration
+### 7. Preview production build
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+```bash
+npm run preview
+```
 
-### **VScode & Extension**
+## Available Scripts
+
+- `npm run dev` - start dev server
+- `npm run build` - build app to `dist/`
+- `npm run preview` - preview production build
+- `npm run typecheck` - run TypeScript check
+- `npm run lint` - run ESLint
